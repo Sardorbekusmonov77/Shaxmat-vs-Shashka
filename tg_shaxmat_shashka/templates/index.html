@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Shaxmat & Shashka Arena</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <!-- To'liq FIDE Shaxmat qoidalari kutubxonasi -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Yuqori panel: O'yin tanlash va holat -->
+        <header class="top-bar">
+            <div class="game-switcher">
+                <button id="btnSelectChess" class="switch-btn active" onclick="switchGame('chess')">♟ Shaxmat</button>
+                <button id="btnSelectCheckers" class="switch-btn" onclick="switchGame('checkers')">⚪⚫ Shashka</button>
+            </div>
+            <div class="mode-badge" id="modeBadge">AI Rejim</div>
+        </header>
+
+        <!-- Raqib ma'lumotlari paneli -->
+        <div class="player-card opponent-card" id="opponentCard">
+            <div class="player-info">
+                <div class="avatar opponent-avatar" id="oppAvatar">🤖</div>
+                <div>
+                    <div class="player-name" id="oppName">Sun'iy Intellekt</div>
+                    <div class="player-sub" id="oppStatus">Kutilmoqda...</div>
+                </div>
+            </div>
+            <div class="timer-box" id="oppTimer">05:00</div>
+        </div>
+
+        <!-- Zamonaviy 8x8 O'yin Taxtasi -->
+        <div class="board-wrapper">
+            <div id="board" class="board"></div>
+            <!-- Kutish yoki Natija oynasi -->
+            <div id="overlayModal" class="overlay-modal hidden">
+                <div class="modal-card">
+                    <div class="modal-icon" id="modalIcon">⏳</div>
+                    <h2 id="modalTitle">Raqib kutilmoqda...</h2>
+                    <p id="modalDesc">Do'stingiz havola orqali kirishi bilan o'yin boshlanadi.</p>
+                    <button id="modalActionBtn" class="primary-btn hidden" onclick="restartLocalGame()">Yangi o'yin</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Foydalanuvchi ma'lumotlari paneli -->
+        <div class="player-card self-card active-turn" id="selfCard">
+            <div class="player-info">
+                <div class="avatar self-avatar" id="selfAvatar">👤</div>
+                <div>
+                    <div class="player-name" id="selfName">Siz</div>
+                    <div class="player-sub" id="turnIndicator">Sizning yurishingiz</div>
+                </div>
+            </div>
+            <div class="timer-box" id="selfTimer">05:00</div>
+        </div>
+
+        <!-- Tezkor reaksiya va boshqaruv tugmalari -->
+        <footer class="bottom-controls">
+            <div class="reactions">
+                <button class="react-btn" onclick="sendReaction('👏')">👏</button>
+                <button class="react-btn" onclick="sendReaction('🔥')">🔥</button>
+                <button class="react-btn" onclick="sendReaction('🤔')">🤔</button>
+                <button class="react-btn" onclick="sendReaction('😎')">😎</button>
+            </div>
+            <div class="actions">
+                <button class="action-btn danger" onclick="resignGame()">🏳 Taslim bo'lish</button>
+                <button class="action-btn secondary" id="btnNewLocal" onclick="restartLocalGame()">🔄 Qayta</button>
+            </div>
+        </footer>
+
+        <!-- Floating reaksiya xabari -->
+        <div id="reactionToast" class="reaction-toast hidden"></div>
+    </div>
+
+    <!-- Piyoda tanlash modali (Shaxmat uchun) -->
+    <div id="promoModal" class="overlay-modal hidden">
+        <div class="modal-card promo-card">
+            <h3>Qaysi donaga aylantirasiz?</h3>
+            <div class="promo-options">
+                <button onclick="selectPromotion('q')">♕ Farzin</button>
+                <button onclick="selectPromotion('r')">♖ Rux</button>
+                <button onclick="selectPromotion('b')">♗ Fil</button>
+                <button onclick="selectPromotion('n')">♘ Ot</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/checkers_engine.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
